@@ -1,4 +1,4 @@
-import { createServer, type Server } from 'node:http';
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -33,7 +33,7 @@ export const startStaticServer = async (
   rootDirectory: string,
   replacements: ReplacementMap = {},
 ): Promise<StaticServer> => {
-  const server = createServer(async (request, response) => {
+  const handle = async (request: IncomingMessage, response: ServerResponse) => {
     const requestUrl = new URL(request.url ?? '/', 'http://localhost');
     const pathname = decodeURIComponent(requestUrl.pathname);
 
@@ -67,7 +67,8 @@ export const startStaticServer = async (
       response.writeHead(404, { 'content-type': 'text/plain' });
       response.end('Not found');
     }
-  });
+  };
+  const server = createServer((request, response) => void handle(request, response));
 
   await new Promise<void>((resolve) => {
     server.listen(0, '127.0.0.1', () => {
