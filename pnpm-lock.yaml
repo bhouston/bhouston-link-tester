@@ -188,8 +188,8 @@ importers:
         specifier: ^18.2.0
         version: 18.2.0
       yargs-file-commands:
-        specifier: ^2.1.0
-        version: 2.1.0(yargs@18.2.0)
+        specifier: ^2.1.2
+        version: 2.1.2(yargs@18.2.0)
     devDependencies:
       '@anolilab/semantic-release-pnpm':
         specifier: ^8.1.36
@@ -2626,9 +2626,9 @@ packages:
     engines: {node: '>= 14.6'}
     hasBin: true
 
-  yargs-file-commands@2.1.0:
-    resolution: {integrity: sha512-4ips0PL6c2epNK/dF6H+YNDtbdursTpG84ovw73xJFaeaiJgOwFN7awC8WuPcvqo8MCDAy9ztSub61C2tnaUYA==}
-    engines: {node: '>=22.0.0'}
+  yargs-file-commands@2.1.2:
+    resolution: {integrity: sha512-qEur7XeUt2F0UAuKsEaLu4WFx2h+EiCT8XJjNnpbK4MzhbSjO1JN8RRQItGK2MZnmKxVbY2mDs9EvD3LfzL7Sg==}
+    engines: {node: '>=22'}
     peerDependencies:
       yargs: ^18.0.0
 
@@ -4666,7 +4666,7 @@ snapshots:
 
   yaml@2.9.1: {}
 
-  yargs-file-commands@2.1.0(yargs@18.2.0):
+  yargs-file-commands@2.1.2(yargs@18.2.0):
     dependencies:
       yargs: 18.2.0
 
